@@ -159,12 +159,15 @@ def synthesize_chunk(pool, text, destination):
     def request(client):
         response = client.models.generate_content(
             model=TTS_MODEL,
-            contents=(
-                "Read the following narration in a deep, mature male American "
-                "documentary voice. Use a warm low pitch, confident delivery, "
-                "natural American accent, measured pace, and clear diction.\n\n"
-                + text
-            ),
+            contents=[{
+                "role": "user",
+                "parts": [{
+                    "text": text,
+                    "speech_metadata": {
+                        "style": "Deep, mature male American narrator. Warm low pitch, confident cinematic documentary delivery, natural American accent, measured pace, and clear diction."
+                    },
+                }],
+            }],
             config={
                 "response_modalities": ["AUDIO"],
                 "speech_config": {
