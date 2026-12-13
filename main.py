@@ -172,7 +172,7 @@ def synthesize_chunk(pool, text, destination):
                 "response_modalities": ["AUDIO"],
                 "speech_config": {
                     "voice_config": {
-                        "prebuilt_voice_config": {"voice_name": VOICE}
+                        "voice": VOICE
                     }
                 },
             },
