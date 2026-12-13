@@ -37,7 +37,7 @@ class KeyPool:
         for offset in range(count):
             index = (start + offset) % count
             try:
-                result = operation(genai.Client(api_key=self.keys[index]))
+                result = operation(genai.Client(api_key=self.keys[index], http_options={"api_version": "v1beta"}))
                 self.cursor = (index + 1) % count
                 print(f"{operation_name}: succeeded using configured key slot {index + 1}.")
                 return result
